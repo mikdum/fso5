@@ -1,0 +1,18 @@
+
+import { Router } from 'express'
+import Blog from '../models/blog.js'
+import User from '../models/user.js'
+import list_helper from '../utils/list_helper.js'
+
+const router = Router()
+
+router.post('/reset', async (request, response) => {
+	await Blog.deleteMany({})
+	await User.deleteMany({})
+
+	response.status(204).end()
+})
+
+
+
+export default router
